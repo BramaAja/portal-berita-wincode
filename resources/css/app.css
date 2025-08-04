@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: oklch(0.98 0.01 240);        /* Very light blue-white */
+    --foreground: oklch(0.15 0.05 240);        /* Dark blue-black */
+    --card: oklch(0.99 0.005 240);             /* Pure white with slight blue tint */
+    --card-foreground: oklch(0.15 0.05 240);   /* Dark blue-black */
+    --popover: oklch(0.99 0.005 240);          /* Pure white with slight blue tint */
+    --popover-foreground: oklch(0.15 0.05 240); /* Dark blue-black */
+    --primary: oklch(0.55 0.18 240);           /* Medium blue */
+    --primary-foreground: oklch(0.98 0.01 240); /* Light blue-white */
+    --secondary: oklch(0.92 0.03 240);         /* Light blue-gray */
+    --secondary-foreground: oklch(0.25 0.08 240); /* Dark blue */
+    --muted: oklch(0.94 0.02 240);             /* Very light blue-gray */
+    --muted-foreground: oklch(0.45 0.06 240);  /* Medium blue-gray */
+    --accent: oklch(0.90 0.04 240);            /* Light blue accent */
+    --accent-foreground: oklch(0.25 0.08 240); /* Dark blue */
+    --destructive: oklch(0.577 0.245 27.325);  /* Keep red for destructive */
+    --destructive-foreground: oklch(0.98 0.01 240); /* Light foreground */
+    --border: oklch(0.88 0.03 240);            /* Light blue border */
+    --input: oklch(0.96 0.02 240);             /* Very light blue input */
+    --ring: oklch(0.55 0.18 240);              /* Blue ring */
+    --chart-1: oklch(0.65 0.15 240);           /* Blue chart color */
+    --chart-2: oklch(0.60 0.12 200);           /* Cyan-blue */
+    --chart-3: oklch(0.50 0.10 260);           /* Purple-blue */
+    --chart-4: oklch(0.70 0.14 220);           /* Light blue */
+    --chart-5: oklch(0.55 0.16 180);           /* Teal-blue */
+    --radius: 0.625rem;
+    --sidebar: oklch(0.95 0.02 240);           /* Light blue sidebar */
+    --sidebar-foreground: oklch(0.20 0.06 240); /* Dark blue */
+    --sidebar-primary: oklch(0.55 0.18 240);   /* Blue primary */
+    --sidebar-primary-foreground: oklch(0.98 0.01 240); /* Light foreground */
+    --sidebar-accent: oklch(0.90 0.04 240);    /* Light blue accent */
+    --sidebar-accent-foreground: oklch(0.25 0.08 240); /* Dark blue */
+    --sidebar-border: oklch(0.88 0.03 240);    /* Light blue border */
+    --sidebar-ring: oklch(0.55 0.18 240);      /* Blue ring */
+}
+
+.dark {
+    --background: oklch(0.10 0.02 240);        /* Very dark blue-black */
+    --foreground: oklch(0.90 0.03 240);        /* Light blue-white */
+    --card: oklch(0.12 0.02 240);              /* Dark blue-black card */
+    --card-foreground: oklch(0.90 0.03 240);   /* Light blue-white */
+    --popover: oklch(0.12 0.02 240);           /* Dark blue-black popover */
+    --popover-foreground: oklch(0.90 0.03 240); /* Light blue-white */
+    --primary: oklch(0.65 0.15 240);           /* Bright blue */
+    --primary-foreground: oklch(0.10 0.02 240); /* Dark blue-black */
+    --secondary: oklch(0.22 0.04 240);         /* Dark blue-gray */
+    --secondary-foreground: oklch(0.85 0.04 240); /* Light blue */
+    --muted: oklch(0.18 0.03 240);             /* Dark blue-gray muted */
+    --muted-foreground: oklch(0.65 0.05 240);  /* Medium blue-gray */
+    --accent: oklch(0.25 0.05 240);            /* Dark blue accent */
+    --accent-foreground: oklch(0.85 0.04 240); /* Light blue */
+    --destructive: oklch(0.50 0.20 15);        /* Darker red for dark mode */
+    --destructive-foreground: oklch(0.90 0.03 240); /* Light blue foreground */
+    --border: oklch(0.25 0.04 240);            /* Dark blue border */
+    --input: oklch(0.20 0.03 240);             /* Dark blue input */
+    --ring: oklch(0.60 0.12 240);              /* Bright blue ring */
+    --chart-1: oklch(0.70 0.18 240);           /* Bright blue chart */
+    --chart-2: oklch(0.65 0.15 200);           /* Bright cyan-blue */
+    --chart-3: oklch(0.60 0.12 260);           /* Bright purple-blue */
+    --chart-4: oklch(0.75 0.16 220);           /* Bright light blue */
+    --chart-5: oklch(0.70 0.14 180);           /* Bright teal-blue */
+    --sidebar: oklch(0.15 0.03 240);           /* Dark blue sidebar */
+    --sidebar-foreground: oklch(0.88 0.04 240); /* Light blue */
+    --sidebar-primary: oklch(0.65 0.15 240);   /* Bright blue primary */
+    --sidebar-primary-foreground: oklch(0.10 0.02 240); /* Dark foreground */
+    --sidebar-accent: oklch(0.25 0.05 240);    /* Dark blue accent */
+    --sidebar-accent-foreground: oklch(0.85 0.04 240); /* Light blue */
+    --sidebar-border: oklch(0.25 0.04 240);    /* Dark blue border */
+    --sidebar-ring: oklch(0.60 0.12 240);      /* Bright blue ring */
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
